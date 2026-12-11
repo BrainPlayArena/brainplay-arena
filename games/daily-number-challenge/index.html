@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var l=JSON.parse(localStorage.getItem("brainplay-arena:v1")).lang;if(l==="fr"||l==="en")document.documentElement.setAttribute("data-lang",l)}catch(e){if((navigator.language||"").slice(0,2)==="fr")document.documentElement.setAttribute("data-lang","fr")}</script>
+<title data-i18n="title.game">Daily Number Challenge – Free Number Sequence Puzzle | BrainPlay Arena</title>
+<meta name="description" content="Find the missing number in each sequence. Free daily number puzzle with easy, medium and hard levels, a timer and streaks. English and French.">
+<link rel="canonical" href="https://YOUR-SITE-URL/games/daily-number-challenge/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainPlay Arena"><meta property="og:title" content="Daily Number Challenge – Free Number Sequence Puzzle | BrainPlay Arena"><meta property="og:description" content="Find the missing number in each sequence. Free daily number puzzle with easy, medium and hard levels, a timer and streaks. English and French."><meta property="og:url" content="https://YOUR-SITE-URL/games/daily-number-challenge/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#191B3A">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="site"><div class="wrap"><a class="logo" href="../../" aria-label="BrainPlay Arena">Brain<span>Play</span> <i>Arena</i></a><nav class="main" aria-label="Main"><a href="../../" data-i18n="nav.home">Home</a><a href="../../games/daily-number-challenge/" aria-current="page" data-i18n="nav.play">Play</a><a href="../../pages/how-to-play.html" data-i18n="nav.how">How to play</a><a href="../../pages/guides.html" data-i18n="nav.guides">Guides</a><a href="../../pages/about.html" data-i18n="nav.about">About</a></nav><button class="lang" id="langBtn" type="button">Français</button></div></header>
+<main id="main">
+<div class="wrap"><h1 style="margin-top:1.5rem" data-i18n="game.dnc">Daily Number Challenge</h1>
+<div id="screenMenu" class="panel"><h2 data-i18n="menu.h">Choose how to play</h2>
+<p class="stat" id="menuStreak"></p><p id="menuDaily"></p>
+<div class="modes"><button class="btn" id="btnDaily" type="button" data-i18n="menu.daily">Daily challenge</button></div>
+<h3 id="practice" style="margin-top:1.5rem" data-i18n="menu.practice">Practice</h3>
+<div class="modes"><button class="btn alt" type="button" data-diff="easy" data-i18n="diff.easy">Easy</button><button class="btn alt" type="button" data-diff="medium" data-i18n="diff.medium">Medium</button><button class="btn alt" type="button" data-diff="hard" data-i18n="diff.hard">Hard</button></div>
+<h3 style="margin-top:1.5rem" data-i18n="menu.best">Best scores</h3><p id="best-easy"></p><p id="best-medium"></p><p id="best-hard"></p><p id="menuStats"></p>
+<button class="btn alt" id="btnSound" type="button"></button></div>
+<div id="screenPlay" class="panel" hidden>
+<div class="meta"><span id="qNum"></span><span id="qDiff"></span><span id="qScore"></span></div>
+<div class="bar"><div id="timeBar"></div></div><p id="qTime" aria-hidden="true" style="margin:.4rem 0 1rem"></p>
+<ul class="tiles" id="qTiles" role="list"></ul>
+<div class="answer-row"><label for="ans" class="l-en" style="width:100%;font-weight:800">Your answer</label><label for="ans" class="l-fr" style="width:100%;font-weight:800">Votre réponse</label><input id="ans" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done"><button class="btn" id="btnSubmit" type="button" data-i18n="submit">Check answer</button><button class="btn alt" id="btnHint" type="button" data-i18n="hint">Hint</button></div>
+<p id="hintText" aria-live="polite"></p><p class="feedback" id="fb" aria-live="assertive"></p><p id="expl"></p>
+<button class="btn" id="btnNext" type="button" hidden></button></div>
+<div id="screenResults" class="panel" hidden><h2 id="resH" tabindex="-1" data-i18n="res.h">Results</h2><p class="big" id="resScore"></p><p id="resCorrect"></p><p class="stat" id="resExtra"></p>
+<div class="modes"><button class="btn" id="btnAgain" type="button" data-i18n="res.again">Play again</button><button class="btn alt" id="btnMenu" type="button" data-i18n="res.menu">Back to menu</button></div></div>
+</div>
+<div class="ad-slot" data-ad-slot="game-below" hidden></div>
+<div class="wrap" style="padding-bottom:1rem"><h2 data-i18n="gi.h">How to play</h2>
+<ul><li data-i18n="gi.1"></li><li data-i18n="gi.2"></li><li data-i18n="gi.3"></li><li data-i18n="gi.4"></li><li data-i18n="gi.5"></li></ul><p data-i18n="gi.save"></p></div>
+</main>
+<footer class="site"><div class="wrap"><a class="logo" href="../../">Brain<span>Play</span> <i>Arena</i></a><ul><li><a href="../../" data-i18n="nav.home">Home</a></li><li><a href="../../games/daily-number-challenge/" data-i18n="nav.play">Play</a></li><li><a href="../../pages/how-to-play.html" data-i18n="nav.how">How to play</a></li><li><a href="../../pages/guides.html" data-i18n="nav.guides">Guides</a></li><li><a href="../../pages/about.html" data-i18n="nav.about">About</a></li><li><a href="../../pages/contact.html" data-i18n="foot.contact">Contact</a></li><li><a href="../../pages/privacy.html" data-i18n="foot.privacy">Privacy</a></li><li><a href="../../pages/terms.html" data-i18n="foot.terms">Terms</a></li></ul><small data-i18n="foot.note">BrainPlay Arena is an independent project.</small></div></footer>
+<script src="../../js/store.js"></script><script src="../../js/i18n.js"></script><script src="../../js/app.js"></script><script src="../../js/puzzles.js"></script><script src="../../js/game.js"></script>
+</body></html>
