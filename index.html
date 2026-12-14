@@ -82,10 +82,11 @@
         <a class="btn alt" href="games/daily-number-challenge/" data-i18n="btn.play">Play now</a>
       </article>
 
-      <article class="card soon">
-        <span class="badge" data-i18n="badge.soon">Coming soon</span>
+      <article class="card play" id="mmCard">
+        <span class="badge" data-i18n="badge.play">Playable</span>
         <h3 data-i18n="g.mm">Memory Match</h3>
         <p data-i18n="g.mm.d">Flip cards and find the pairs.</p>
+        <a class="btn alt" id="mmLink" href="games/memory-match/" data-i18n="btn.play">Play now</a>
       </article>
 
       <article class="card soon">
@@ -241,6 +242,17 @@
 <script src="js/store.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
+<script>
+(function(){
+  var a=document.getElementById("mmLink");
+  if(!a||!window.BPA)return;
+  function u(){
+    a.setAttribute("href",BPA.lang()==="fr"?"games/jeu-de-memoire/":"games/memory-match/");
+  }
+  BPA.onLang(u);
+  u();
+})();
+</script>
 
 </body>
 </html>
