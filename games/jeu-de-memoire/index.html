@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory Match (jeu de mémoire) – Jeu de paires gratuit en ligne | BrainPlay Arena</title>
+<meta name="description" content="Jouez gratuitement au jeu de mémoire Memory Match. Retournez les cartes, trouvez toutes les paires et battez votre record sur trois niveaux. Sans inscription.">
+<link rel="canonical" href="https://brainplayarena.github.io/brainplay-arena/games/jeu-de-memoire/">
+<link rel="alternate" hreflang="en" href="https://brainplayarena.github.io/brainplay-arena/games/memory-match/">
+<link rel="alternate" hreflang="fr" href="https://brainplayarena.github.io/brainplay-arena/games/jeu-de-memoire/">
+<link rel="alternate" hreflang="x-default" href="https://brainplayarena.github.io/brainplay-arena/games/memory-match/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainPlay Arena"><meta property="og:title" content="Memory Match (jeu de mémoire) – Jeu de paires gratuit en ligne | BrainPlay Arena"><meta property="og:description" content="Jouez gratuitement au jeu de mémoire Memory Match. Retournez les cartes, trouvez toutes les paires et battez votre record sur trois niveaux. Sans inscription."><meta property="og:url" content="https://brainplayarena.github.io/brainplay-arena/games/jeu-de-memoire/"><meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#191B3A">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/memory-match.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site"><div class="wrap"><a class="logo" href="../../" aria-label="BrainPlay Arena">Brain<span>Play</span> <i>Arena</i></a><nav class="main" aria-label="Principale"><a href="../../">Accueil</a><a href="../../games/daily-number-challenge/">Jouer</a><a href="../../pages/how-to-play.html">Comment jouer</a><a href="../../pages/guides.html">Guides</a><a href="../../pages/about.html">À propos</a></nav><a class="lang" id="langLink" href="../memory-match/" hreflang="en" lang="en">English</a></div></header>
+<main id="main">
+<div class="wrap"><h1 style="margin-top:1.5rem">Memory Match : le jeu de mémoire</h1><p>Retournez deux cartes à la fois et trouvez toutes les paires. Moins d’erreurs et un temps plus court rapportent un meilleur score.</p>
+<div class="ad-slot" data-ad-slot="memory-top" hidden></div>
+<div id="setup" class="panel"><h2>Choisissez un niveau</h2><div class="modes"><div><button class="btn alt lvl" type="button" data-level="easy"><span>Facile</span><small>6 paires · 12 cartes</small></button><p class="best-line" id="best-easy"></p></div><div><button class="btn alt lvl" type="button" data-level="medium"><span>Moyen</span><small>8 paires · 16 cartes</small></button><p class="best-line" id="best-medium"></p></div><div><button class="btn alt lvl" type="button" data-level="hard"><span>Difficile</span><small>12 paires · 24 cartes</small></button><p class="best-line" id="best-hard"></p></div></div></div>
+<div id="play" class="panel" hidden>
+<div class="meta"><span id="playLevel"></span></div>
+<div class="mm-stats"><div><b id="mMoves">0</b><span>Coups</span></div><div><b id="mTime">0</b><span>Temps</span></div><div><b id="mScore">0</b><span>Score</span></div><div><b id="mPairs">0</b><span>Paires</span></div></div>
+<div class="board" id="board" role="group" aria-label="Cartes mémoire"></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="mm-actions"><button class="btn alt" id="btnRestart" type="button">Recommencer</button><button class="btn" id="btnHint" type="button" hidden>Indice (pub facultative)</button></div></div>
+<div id="results" class="panel" hidden><h2 id="resH" tabindex="-1">Toutes les paires trouvées !</h2><p>Score</p><p class="big" id="rScore"></p><p id="rDetail"></p><p class="stat" id="rBest"></p>
+<div class="modes"><button class="btn" id="btnAgain" type="button">Rejouer</button><button class="btn alt" id="btnLevels" type="button">Changer de niveau</button></div></div>
+<div class="ad-slot" data-ad-slot="memory-below" hidden></div>
+</div>
+<div class="wrap" style="padding-bottom:1rem"><h2>Comment jouer</h2><ul><li>Choisissez Facile, Moyen ou Difficile. Les niveaux plus difficiles ont plus de cartes.</li><li>Touchez ou cliquez une carte pour la retourner, puis retournez une deuxième carte.</li><li>Si les deux cartes sont identiques, elles restent visibles. Sinon, elles se retournent : essayez de retenir où se trouve chaque symbole.</li><li>Trouvez toutes les paires pour terminer. Le chronomètre démarre à votre première carte retournée.</li><li>Vous pouvez jouer au clavier : utilisez Tab ou les flèches pour vous déplacer, et Entrée ou Espace pour retourner une carte.</li></ul><p>Score : chaque paire vaut 100 points. Vous gagnez un bonus de vitesse de 2 points par seconde sous le temps cible du niveau (60 s Facile, 90 s Moyen, 150 s Difficile) et perdez 10 points par erreur. Votre meilleur score pour chaque niveau est enregistré uniquement dans ce navigateur.</p>
+<h2>Conseils</h2><ul><li>Chaque carte a une forme différente, et chaque forme a aussi sa couleur. Appuyez-vous sur l’une ou l’autre pour mémoriser.</li><li>Commencez par un coin et retournez les cartes dans un ordre régulier pour vous construire une carte mentale.</li><li>Une erreur ne coûte que 10 points : quelques essais exploratoires au début valent souvent la peine.</li></ul><p class="mm-note">Publicité : la publicité n’est jamais obligatoire pour jouer. Si elle est activée à l’avenir, une publicité facultative pourra vous être proposée en échange d’un indice, ainsi qu’une courte publicité entre deux parties. Aucune publicité n’apparaît pendant une partie.</p>
+<h2>Autres jeux</h2><p>Essayez notre casse-tête numérique, puis revenez pour une nouvelle partie.</p><p><a class="btn alt" href="../daily-number-challenge/">Jouer au Défi numérique du jour</a></p></div>
+</main>
+<footer class="site"><div class="wrap"><a class="logo" href="../../">Brain<span>Play</span> <i>Arena</i></a><ul><li><a href="../../">Accueil</a></li><li><a href="../../games/daily-number-challenge/">Jouer</a></li><li><a href="../../pages/how-to-play.html">Comment jouer</a></li><li><a href="../../pages/guides.html">Guides</a></li><li><a href="../../pages/about.html">À propos</a></li><li><a href="../../pages/contact.html">Contact</a></li><li><a href="../../pages/privacy.html">Confidentialité</a></li><li><a href="../../pages/terms.html">Conditions</a></li></ul><small>BrainPlay Arena est un projet indépendant. La progression est enregistrée localement dans votre navigateur. Aucun compte n’est nécessaire.</small></div></footer>
+<script src="../../js/store.js"></script><script src="../../js/ads/ad-config.js"></script><script src="../../js/ads/ad-adapter.js"></script><script src="../../js/memory-match.js"></script>
+</body></html>
