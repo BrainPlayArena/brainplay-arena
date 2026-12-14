@@ -1,3 +1,4 @@
+```javascript
 /* All interface text lives here. To add a language, add a new top-level key. */
 (function (g) {
   var B = g.BPA = g.BPA || {};
@@ -13,7 +14,7 @@
     "home.h":"Find the missing number. Beat today’s puzzle.","home.lead":"Free number puzzles you can start in one tap. No account, no download. Five new sequences every day, the same for everyone.",
     "home.cta":"Play today’s challenge","home.practice":"Practise first","home.tiles":"Example puzzle: 2, 4, 6, question mark, 10. The answer is 8.",
     "daily.h":"Today’s challenge","daily.todo":"Five sequences, from easy to hard. Everyone gets the same ones today.","daily.done":"Done for today. Your score: {score}. Come back tomorrow for new puzzles.",
-    "streak":"Day streak: {n}","lib.h":"Game library","lib.sub":"One game is ready. More are being built.",
+    "streak":"Day streak: {n}","lib.h":"Game library","lib.sub":"Explore our two free games: Daily Number Challenge and Memory Match. More games are coming soon.",
     "game.dnc":"Daily Number Challenge","game.dnc.d":"Spot the rule and fill in the missing number. Three difficulty levels, a timer and a daily set.",
     "badge.play":"Playable","badge.soon":"Coming soon","btn.play":"Play now",
     "g.mm":"Memory Match","g.mm.d":"Flip cards and find the pairs.","g.pm":"Pattern Master","g.pm.d":"Continue visual patterns.",
@@ -56,7 +57,7 @@
     "home.h":"Trouvez le nombre manquant. Battez le défi du jour.","home.lead":"Des casse-têtes numériques gratuits, à lancer en un geste. Sans compte, sans téléchargement. Cinq nouvelles suites chaque jour, les mêmes pour tout le monde.",
     "home.cta":"Jouer au défi du jour","home.practice":"S’entraîner d’abord","home.tiles":"Exemple : 2, 4, 6, point d’interrogation, 10. La réponse est 8.",
     "daily.h":"Défi du jour","daily.todo":"Cinq suites, de facile à difficile. Tout le monde a les mêmes aujourd’hui.","daily.done":"C’est fait pour aujourd’hui. Votre score : {score}. Revenez demain pour de nouveaux défis.",
-    "streak":"Série de jours : {n}","lib.h":"Bibliothèque de jeux","lib.sub":"Un jeu est prêt. D’autres sont en préparation.",
+    "streak":"Série de jours : {n}","lib.h":"Bibliothèque de jeux","lib.sub":"Découvrez nos deux jeux gratuits : Défi numérique du jour et Memory Match. D’autres jeux arrivent bientôt.",
     "game.dnc":"Défi numérique du jour","game.dnc.d":"Repérez la règle et complétez le nombre manquant. Trois niveaux, un chronomètre et une série quotidienne.",
     "badge.play":"Jouable","badge.soon":"Bientôt","btn.play":"Jouer",
     "g.mm":"Memory Match","g.mm.d":"Retournez les cartes et trouvez les paires.","g.pm":"Pattern Master","g.pm.d":"Continuez des motifs visuels.",
@@ -108,3 +109,4 @@
   B.setLang = function (l) { lang = l === "fr" ? "fr" : "en"; B.store.set("lang", lang); B.apply(); };
   B.D = D;
 })(window);
+```
