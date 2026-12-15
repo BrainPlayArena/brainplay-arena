@@ -1,5 +1,5 @@
 /* All interface text lives here. To add a language, add a new top-level key. */
-(function (g) {
+;(function (g) {
   var B = g.BPA = g.BPA || {};
   var D = {
   en: {
