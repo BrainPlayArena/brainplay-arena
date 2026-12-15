@@ -108,4 +108,3 @@
   B.setLang = function (l) { lang = l === "fr" ? "fr" : "en"; B.store.set("lang", lang); B.apply(); };
   B.D = D;
 })(window);
-```
