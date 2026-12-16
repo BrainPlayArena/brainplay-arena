@@ -10,7 +10,7 @@
       adNone: "No ad is available right now, so no bonus was given. Your results are below.", adClosed: "The ad was closed before it finished, so no bonus was given.", adError: "The ad could not be shown, so no bonus was given. Your results are below.", adOk: "Bonus added. Keep going!",
       lives: "Lives: {n} of 3", sec: "{s}s", assisted: "Ad-assisted", unassisted: "Unassisted", scoreBig: "{s} points", detail: "{c} correct, {w} wrong. Level reached: {l}.",
       bonus: "Bonuses: lives +{a}, flawless run +{b}.", newBest: "New best score ({k})!", bestIs: "Best ({k}): {s}", none: "none yet",
-      bestLine: "{d}: {u} unassisted · {a} ad-assisted", streak: "Day streak: {a} · Unassisted streak: {b}", runs: "Runs completed: {n}",
+      rec: "{s} points", noRec: "No record yet", streak: "Day streak: {a} · Unassisted streak: {b}", runs: "Runs completed: {n}",
       dailyDone: "Today’s Daily Challenge: {s} points.", dailyUsed: "You have used today’s scored attempt. New challenge at 00:00 UTC.", dailyPlay: "Same puzzle sequence for everyone today (UTC date {d}). One scored attempt.",
       dailyNoScore: "Unscored practice on today’s daily sequence.", on: "On", off: "Off", sound: "Sound: {s}", quitDaily: "Run ended early. Your daily result is saved.", warnStore: "Your browser blocked saving, so scores and your daily attempt will not be kept after you close this page.",
       diff: { easy: "Easy", medium: "Medium", hard: "Hard" }, kinds: { daily: "Daily Challenge", dailyPractice: "Daily practice (unscored)" }, level0: "Level" },
@@ -20,7 +20,7 @@
       adNone: "Aucune publicité n’est disponible pour le moment : aucun bonus n’a été donné. Vos résultats sont ci-dessous.", adClosed: "La publicité a été fermée avant la fin : aucun bonus n’a été donné.", adError: "La publicité n’a pas pu être affichée : aucun bonus n’a été donné. Vos résultats sont ci-dessous.", adOk: "Bonus ajouté. Continuez !",
       lives: "Vies : {n} sur 3", sec: "{s} s", assisted: "Avec aide publicitaire", unassisted: "Sans aide", scoreBig: "{s} points", detail: "{c} correctes, {w} erreurs. Niveau atteint : {l}.",
       bonus: "Bonus : vies +{a}, partie parfaite +{b}.", newBest: "Nouveau record ({k}) !", bestIs: "Record ({k}) : {s}", none: "aucun",
-      bestLine: "{d} : {u} sans aide · {a} avec aide publicitaire", streak: "Série de jours : {a} · Série sans aide : {b}", runs: "Parties terminées : {n}",
+      rec: "{s} points", noRec: "Aucun record pour le moment", streak: "Série de jours : {a} · Série sans aide : {b}", runs: "Parties terminées : {n}",
       dailyDone: "Défi quotidien du jour : {s} points.", dailyUsed: "Vous avez utilisé la tentative notée du jour. Nouveau défi à 00 h 00 UTC.", dailyPlay: "Même suite d’énigmes pour tout le monde aujourd’hui (date UTC {d}). Une tentative notée.",
       dailyNoScore: "Entraînement non noté sur la suite du défi du jour.", on: "Activé", off: "Désactivé", sound: "Son : {s}", quitDaily: "Partie arrêtée. Votre résultat quotidien est enregistré.", warnStore: "Votre navigateur a bloqué l’enregistrement : les scores et la tentative quotidienne ne seront pas conservés après la fermeture de la page.",
       diff: { easy: "Facile", medium: "Moyen", hard: "Difficile" }, kinds: { daily: "Défi quotidien", dailyPractice: "Entraînement quotidien (non noté)" }, level0: "Niveau" }
@@ -37,7 +37,22 @@
     if (!d.bests || typeof d.bests !== "object") d.bests = {}; if (!d.daily || typeof d.daily !== "object") d.daily = {};
     d.runs = num(d.runs); d.tut = d.tut === true; d.sound = d.sound === true; return d;
   }
-  function save(d) { var keys = Object.keys(d.daily).sort(); while (keys.length > 120) delete d.daily[keys.shift()]; if (ST) ST.set(KEY, d); }
+  function save(d) {
+    var keys = Object.keys(d.daily).sort();
+    while (keys.length > 120) {
+      var k = keys.shift(), r = d.daily[k];
+      if (r && typeof r === "object") { if (!d.dailyBests || typeof d.dailyBests !== "object") d.dailyBests = { u: 0, a: 0 }; var f = r.assisted === true ? "a" : "u"; d.dailyBests[f] = Math.max(num(d.dailyBests[f]), num(r.score)); }
+      delete d.daily[k];
+    }
+    if (ST) ST.set(KEY, d);
+  }
+  /* Best Daily score per category, computed from the saved daily history (plus any folded-in older records). Read-only. */
+  function dailyBest(d, assisted) {
+    var m = d.dailyBests && typeof d.dailyBests === "object" ? num(d.dailyBests[assisted ? "a" : "u"]) : 0;
+    Object.keys(d.daily).forEach(function (k) { var r = d.daily[k]; if (r && typeof r === "object" && (r.assisted === true) === assisted) m = Math.max(m, num(r.score)); });
+    return m;
+  }
+  function recText(n) { return n > 0 ? t("rec", { s: n }) : t("noRec"); }
   function best(d, diff, a) { var b = d.bests[diff]; return b && typeof b === "object" ? num(b[a ? "a" : "u"]) : 0; }
   function streaks(daily) {
     function run(pred) { var dt = new Date(), k = utc(dt); if (!(daily[k] && pred(daily[k]))) dt.setUTCDate(dt.getUTCDate() - 1); var n = 0; while (daily[utc(dt)] && pred(daily[utc(dt)])) { n++; dt.setUTCDate(dt.getUTCDate() - 1); } return n; }
@@ -85,7 +100,8 @@
     $("btnDaily").hidden = !!rec; $("btnDailyPractice").hidden = !rec;
     $("dailyInfo").textContent = rec ? t("dailyDone", { s: rec.score }) + " " + t("dailyUsed") : t("dailyPlay", { d: today });
     $("dailyTag").hidden = !(rec && rec.assisted); $("dailyTag").textContent = t("assisted");
-    ["easy", "medium", "hard"].forEach(function (k) { var u = best(d, k, false), a = best(d, k, true); $("best-" + k).textContent = t("bestLine", { d: TXT.diff[k], u: u || t("none"), a: a || t("none") }); });
+    $("rec-daily-u").textContent = recText(dailyBest(d, false)); $("rec-daily-a").textContent = recText(dailyBest(d, true));
+    ["easy", "medium", "hard"].forEach(function (k) { $("rec-" + k + "-u").textContent = recText(best(d, k, false)); $("rec-" + k + "-a").textContent = recText(best(d, k, true)); });
     $("streakLine").textContent = t("streak", { a: s.day, b: s.clean }); $("runsLine").textContent = t("runs", { n: d.runs });
     $("btnSound").textContent = t("sound", { s: t(d.sound ? "on" : "off") }); $("storeWarn").hidden = storeOk; if (!storeOk) $("storeWarn").textContent = t("warnStore");
   }
