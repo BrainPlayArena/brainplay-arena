@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intrus Express – Jeu gratuit : trouvez la tuile intruse | BrainPlay Arena</title>
+<meta name="description" content="Trouvez la seule tuile différente avant la fin du temps. Un jeu visuel gratuit de 60 secondes avec défi quotidien, trois niveaux de difficulté et sans inscription.">
+<link rel="canonical" href="https://brainplayarena.github.io/brainplay-arena/games/intrus-express/">
+<link rel="alternate" hreflang="en" href="https://brainplayarena.github.io/brainplay-arena/games/odd-tile-rush/">
+<link rel="alternate" hreflang="fr" href="https://brainplayarena.github.io/brainplay-arena/games/intrus-express/">
+<link rel="alternate" hreflang="x-default" href="https://brainplayarena.github.io/brainplay-arena/games/odd-tile-rush/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainPlay Arena"><meta property="og:title" content="Intrus Express – Jeu gratuit : trouvez la tuile intruse | BrainPlay Arena"><meta property="og:description" content="Trouvez la seule tuile différente avant la fin du temps. Un jeu visuel gratuit de 60 secondes avec défi quotidien, trois niveaux de difficulté et sans inscription."><meta property="og:url" content="https://brainplayarena.github.io/brainplay-arena/games/intrus-express/"><meta property="og:locale" content="fr_FR"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#191B3A">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/odd-tile-rush.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site"><div class="wrap"><a class="logo" href="../../" aria-label="BrainPlay Arena">Brain<span>Play</span> <i>Arena</i></a><nav class="main" aria-label="Principale"><a href="../../">Accueil</a><a href="../../games/daily-number-challenge/">Jouer</a><a href="../../pages/how-to-play.html">Comment jouer</a><a href="../../pages/guides.html">Guides</a><a href="../../pages/about.html">À propos</a></nav><a class="lang" id="langLink" href="../odd-tile-rush/" hreflang="en" lang="en">English</a></div></header>
+<main id="main">
+<div class="wrap"><h1 style="margin-top:1.5rem">Intrus Express</h1><p>Chaque grille cache une tuile différente de toutes les autres. Trouvez-la et touchez-la. Vous avez 60 secondes et 3 vies, et les grilles se compliquent peu à peu.</p>
+<p class="warn" id="storeWarn" role="status" hidden></p>
+<div class="ad-slot" data-ad-slot="odd-top" hidden></div>
+<div id="tutIntro" class="panel" hidden><h2>Bienvenue ! Essayez une manche d’essai</h2><p>Trois grilles faciles, sans chrono ni score. Touchez la tuile qui est différente des autres.</p><div class="modes"><button class="btn" id="btnTutStart" type="button">Lancer la manche d’essai</button><button class="btn alt" id="btnTutSkip" type="button">Passer</button></div></div>
+<div id="menu" class="panel" hidden><h2>Choisissez votre mode</h2>
+<p id="dailyInfo"></p><p class="tag" id="dailyTag" hidden></p>
+<div class="modes"><button class="btn" id="btnDaily" type="button">Défi quotidien</button><button class="btn alt" id="btnDailyPractice" type="button" hidden>S’entraîner sur la suite du jour (non noté)</button></div>
+<h3 style="margin-top:1.5rem">Entraînement</h3><div class="modes"><div><button class="btn alt lvl" type="button" data-diff="easy"><span>Facile</span><small>grilles 3×3 au départ</small></button><p class="best-line" id="best-easy"></p></div><div><button class="btn alt lvl" type="button" data-diff="medium"><span>Moyen</span><small>grilles 4×4 au départ</small></button><p class="best-line" id="best-medium"></p></div><div><button class="btn alt lvl" type="button" data-diff="hard"><span>Difficile</span><small>grilles 4×4 subtiles au départ</small></button><p class="best-line" id="best-hard"></p></div></div>
+<h3 style="margin-top:1.5rem">Vos meilleurs scores</h3><p class="stat" id="streakLine"></p><p id="runsLine"></p>
+<div class="modes" style="margin-top:1rem"><button class="btn alt" id="btnTutorial" type="button">Comment jouer (manche d’essai)</button><button class="btn alt" id="btnSound" type="button"></button></div></div>
+<div id="play" class="panel" hidden>
+<div class="otr-hud" id="hud"><div><b id="hLevel">0</b><span>Niveau</span></div><div><b id="hTime">0</b><span>Temps</span></div><div><b id="hLives">0</b><span>Vies</span></div><div><b id="hScore">0</b><span>Score</span></div></div>
+<div class="tutrow" id="tutRow" hidden><span id="tutRound"></span></div>
+<div class="bar" aria-hidden="true"><div id="timeBar"></div></div>
+<p class="cd" id="cd" aria-hidden="true" hidden></p>
+<div class="board" id="board" role="group" aria-label="Tuiles"></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="otr-actions"><button class="btn alt" id="btnQuit" type="button">Arrêter</button><button class="btn alt" id="btnSkipTut" type="button" hidden>Passer le tutoriel</button></div></div>
+<div id="offer" class="panel" hidden><h2>Continuer votre partie ?</h2><p id="offerText"></p><div class="modes"><button class="btn" id="btnAd" type="button"></button><button class="btn alt" id="btnNoAd" type="button">Non merci, voir mes résultats</button></div></div>
+<div id="results" class="panel" hidden><h2 id="resH" tabindex="-1">Partie terminée</h2><p class="tag" id="resTag" hidden></p><p class="big" id="rScore"></p><p id="rDetail"></p><p id="rBonus"></p><p class="stat" id="rBest"></p><p id="rNote"></p>
+<div class="modes"><button class="btn" id="btnAgain" type="button">Rejouer</button><button class="btn" id="btnPractice" type="button" hidden>S’entraîner sur la suite du jour</button><button class="btn alt" id="btnMenu" type="button">Retour au menu</button></div></div>
+<div class="ad-slot" data-ad-slot="odd-below" hidden></div>
+</div>
+<div class="wrap" style="padding-bottom:1rem"><h2>Comment jouer</h2><ul><li>Chaque grille a une tuile intruse. Elle diffère des autres d’une seule façon : forme, taille, motif de remplissage, rotation ou image en miroir. La couleur n’est jamais l’indice.</li><li>Touchez ou cliquez la tuile intruse. Au clavier, utilisez les flèches pour vous déplacer et Entrée ou Espace pour choisir.</li><li>Vous avez 60 secondes et 3 vies. Une erreur coûte une vie et montre un instant la bonne tuile, chrono en pause.</li><li>Toutes les 3 manches, le niveau augmente : grilles plus grandes (jusqu’à 5×5) et différences plus subtiles.</li><li>Défi quotidien : tout le monde a la même suite à chaque date UTC (le jour change à 00 h 00 UTC, soit 1 h au Bénin et en France en hiver). Vous avez une tentative notée par jour. Vous pouvez ensuite vous entraîner sur la même suite, sans score.</li></ul><p>Score : chaque bonne réponse rapporte 100 points plus 15 par niveau. Une réponse rapide ajoute jusqu’à 20 % de plus, et une série ajoute 5 points par bonne réponse consécutive (jusqu’à 50). La précision compte plus que la vitesse : une erreur coûte une vie, casse votre série et réduit votre bonus de fin de partie de 75 points par vie restante. Une partie avec 10 bonnes réponses ou plus et aucune erreur rapporte 150 points de plus. Vos meilleurs scores sont enregistrés pour chaque niveau, uniquement dans ce navigateur.</p><p class="otr-note">À propos de la limite quotidienne : votre tentative du jour est enregistrée uniquement dans ce navigateur. C’est une simple limite locale, pas une protection : effacer les données du navigateur ou en utiliser un autre la réinitialise, et le site ne peut pas l’empêcher.</p>
+<h2>Conseils</h2><ul><li>Parcourez la grille dans un ordre fixe plutôt que de sauter partout.</li><li>Demandez-vous ce qui peut différer : contour ou remplissage, taille, direction, ou copie inversée.</li><li>Une erreur coûte plus cher qu’une réponse lente : prenez un instant en cas de doute.</li></ul><p class="otr-note">Publicité : la publicité n’est jamais obligatoire pour jouer. Si elle est activée à l’avenir, une publicité facultative pourra vous être proposée à la fin d’une partie pour continuer : +1 vie (avec au moins 10 secondes au chrono) ou +15 secondes. Les parties qui l’utilisent sont indiquées « Avec aide publicitaire » et comptées séparément. Aucune publicité n’apparaît pendant une partie.</p><p class="otr-note">Accessibilité : ce jeu est visuel et ne peut pas être joué avec un lecteur d’écran. Le jeu au clavier et la réduction des animations sont pris en charge, et la couleur n’est jamais le seul indice.</p>
+<h2>Autres jeux</h2><p>Faites une pause avec un autre jeu BrainPlay Arena.</p><p><a class="btn alt" href="../jeu-de-memoire/">Jouer à Memory Match</a> <a class="btn alt" href="../daily-number-challenge/">Jouer au Défi numérique du jour</a></p></div>
+</main>
+<footer class="site"><div class="wrap"><a class="logo" href="../../">Brain<span>Play</span> <i>Arena</i></a><ul><li><a href="../../">Accueil</a></li><li><a href="../../games/daily-number-challenge/">Jouer</a></li><li><a href="../../pages/how-to-play.html">Comment jouer</a></li><li><a href="../../pages/guides.html">Guides</a></li><li><a href="../../pages/about.html">À propos</a></li><li><a href="../../pages/contact.html">Contact</a></li><li><a href="../../pages/privacy.html">Confidentialité</a></li><li><a href="../../pages/terms.html">Conditions</a></li></ul><small>BrainPlay Arena est un projet indépendant. La progression est enregistrée localement dans votre navigateur. Aucun compte n’est nécessaire.</small></div></footer>
+<script src="../../js/store.js"></script><script src="../../js/ads/ad-config.js"></script><script src="../../js/ads/ad-adapter.js"></script><script src="../../js/odd-tile-engine.js"></script><script src="../../js/odd-tile-rush.js"></script>
+</body></html>

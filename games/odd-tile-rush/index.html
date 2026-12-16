@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odd Tile Rush – Free Spot-the-Odd-Tile Game | BrainPlay Arena</title>
+<meta name="description" content="Find the one tile that is different before time runs out. A free 60-second visual puzzle game with a daily challenge, three difficulty levels and no sign-up.">
+<link rel="canonical" href="https://brainplayarena.github.io/brainplay-arena/games/odd-tile-rush/">
+<link rel="alternate" hreflang="en" href="https://brainplayarena.github.io/brainplay-arena/games/odd-tile-rush/">
+<link rel="alternate" hreflang="fr" href="https://brainplayarena.github.io/brainplay-arena/games/intrus-express/">
+<link rel="alternate" hreflang="x-default" href="https://brainplayarena.github.io/brainplay-arena/games/odd-tile-rush/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BrainPlay Arena"><meta property="og:title" content="Odd Tile Rush – Free Spot-the-Odd-Tile Game | BrainPlay Arena"><meta property="og:description" content="Find the one tile that is different before time runs out. A free 60-second visual puzzle game with a daily challenge, three difficulty levels and no sign-up."><meta property="og:url" content="https://brainplayarena.github.io/brainplay-arena/games/odd-tile-rush/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#191B3A">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/style.css">
+<link rel="stylesheet" href="../../css/odd-tile-rush.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="logo" href="../../" aria-label="BrainPlay Arena">Brain<span>Play</span> <i>Arena</i></a><nav class="main" aria-label="Main"><a href="../../">Home</a><a href="../../games/daily-number-challenge/">Play</a><a href="../../pages/how-to-play.html">How to play</a><a href="../../pages/guides.html">Guides</a><a href="../../pages/about.html">About</a></nav><a class="lang" id="langLink" href="../intrus-express/" hreflang="fr" lang="fr">Français</a></div></header>
+<main id="main">
+<div class="wrap"><h1 style="margin-top:1.5rem">Odd Tile Rush</h1><p>Every grid hides one tile that is different from all the others. Find it and tap it. You have 60 seconds and 3 lives, and the grids get harder as you go.</p>
+<p class="warn" id="storeWarn" role="status" hidden></p>
+<div class="ad-slot" data-ad-slot="odd-top" hidden></div>
+<div id="tutIntro" class="panel" hidden><h2>Welcome! Try a quick practice round</h2><p>Three easy grids, no clock and no score. Tap the tile that is different from the rest.</p><div class="modes"><button class="btn" id="btnTutStart" type="button">Start practice round</button><button class="btn alt" id="btnTutSkip" type="button">Skip</button></div></div>
+<div id="menu" class="panel" hidden><h2>Choose how to play</h2>
+<p id="dailyInfo"></p><p class="tag" id="dailyTag" hidden></p>
+<div class="modes"><button class="btn" id="btnDaily" type="button">Daily Challenge</button><button class="btn alt" id="btnDailyPractice" type="button" hidden>Practise today’s sequence (not scored)</button></div>
+<h3 style="margin-top:1.5rem">Practice</h3><div class="modes"><div><button class="btn alt lvl" type="button" data-diff="easy"><span>Easy</span><small>starts with 3×3 grids</small></button><p class="best-line" id="best-easy"></p></div><div><button class="btn alt lvl" type="button" data-diff="medium"><span>Medium</span><small>starts with 4×4 grids</small></button><p class="best-line" id="best-medium"></p></div><div><button class="btn alt lvl" type="button" data-diff="hard"><span>Hard</span><small>starts with subtle 4×4 grids</small></button><p class="best-line" id="best-hard"></p></div></div>
+<h3 style="margin-top:1.5rem">Your best scores</h3><p class="stat" id="streakLine"></p><p id="runsLine"></p>
+<div class="modes" style="margin-top:1rem"><button class="btn alt" id="btnTutorial" type="button">How to play (practice round)</button><button class="btn alt" id="btnSound" type="button"></button></div></div>
+<div id="play" class="panel" hidden>
+<div class="otr-hud" id="hud"><div><b id="hLevel">0</b><span>Level</span></div><div><b id="hTime">0</b><span>Time</span></div><div><b id="hLives">0</b><span>Lives</span></div><div><b id="hScore">0</b><span>Score</span></div></div>
+<div class="tutrow" id="tutRow" hidden><span id="tutRound"></span></div>
+<div class="bar" aria-hidden="true"><div id="timeBar"></div></div>
+<p class="cd" id="cd" aria-hidden="true" hidden></p>
+<div class="board" id="board" role="group" aria-label="Tiles"></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="otr-actions"><button class="btn alt" id="btnQuit" type="button">End run</button><button class="btn alt" id="btnSkipTut" type="button" hidden>Skip tutorial</button></div></div>
+<div id="offer" class="panel" hidden><h2>Continue your run?</h2><p id="offerText"></p><div class="modes"><button class="btn" id="btnAd" type="button"></button><button class="btn alt" id="btnNoAd" type="button">No thanks, see my results</button></div></div>
+<div id="results" class="panel" hidden><h2 id="resH" tabindex="-1">Run complete</h2><p class="tag" id="resTag" hidden></p><p class="big" id="rScore"></p><p id="rDetail"></p><p id="rBonus"></p><p class="stat" id="rBest"></p><p id="rNote"></p>
+<div class="modes"><button class="btn" id="btnAgain" type="button">Play again</button><button class="btn" id="btnPractice" type="button" hidden>Practise today’s sequence</button><button class="btn alt" id="btnMenu" type="button">Back to menu</button></div></div>
+<div class="ad-slot" data-ad-slot="odd-below" hidden></div>
+</div>
+<div class="wrap" style="padding-bottom:1rem"><h2>How to play</h2><ul><li>Each grid has one odd tile. It differs from the others in exactly one way: shape, size, fill pattern, rotation or mirror image. Colour is never the clue.</li><li>Tap or click the odd tile. With a keyboard, use the arrow keys to move between tiles and Enter or Space to choose.</li><li>You have 60 seconds and 3 lives. A wrong tap costs a life and shows the right tile for a moment, with the clock paused.</li><li>Every 3 rounds the level goes up: bigger grids (up to 5×5) and subtler differences.</li><li>Daily Challenge: everyone gets the same sequence on each UTC date (the day changes at 00:00 UTC, which is 1:00 in Benin and France in winter). You get one scored attempt per day. You can still practise the same sequence without a score.</li></ul><p>Scoring: each correct tap earns 100 points plus 15 per level. A quick answer adds up to 20% extra, and a streak adds 5 points per consecutive correct tap (up to 50). Accuracy matters more than speed: wrong taps cost a life, break your streak and reduce your end-of-run bonus of 75 points per life left. A run with 10 or more correct taps and no mistakes earns 150 more. Your best scores are saved for each difficulty in this browser only.</p><p class="otr-note">About the daily limit: your daily attempt is recorded only in this browser. That is a simple local limit, not security. Clearing browser data or using another browser resets it, and this site cannot prevent that.</p>
+<h2>Tips</h2><ul><li>Scan the grid in a fixed order instead of jumping around.</li><li>Ask what could differ: outline or fill, size, direction, or a flipped copy.</li><li>A wrong tap costs more than a slow one, so take a moment when unsure.</li></ul><p class="otr-note">Advertising: ads are never required to play. If advertising is enabled in future, you may be offered one optional ad at the end of a run to continue: +1 life (with at least 10 seconds on the clock) or +15 seconds. Runs that use it are labelled Ad-assisted and counted separately from unassisted runs. Ads never appear during a run.</p><p class="otr-note">Accessibility: this is a visual game and cannot be played with a screen reader. Keyboard play and reduced-motion settings are supported, and colour is never the only clue.</p>
+<h2>More games</h2><p>Take a break with another BrainPlay Arena game.</p><p><a class="btn alt" href="../memory-match/">Play Memory Match</a> <a class="btn alt" href="../daily-number-challenge/">Play Daily Number Challenge</a></p></div>
+</main>
+<footer class="site"><div class="wrap"><a class="logo" href="../../">Brain<span>Play</span> <i>Arena</i></a><ul><li><a href="../../">Home</a></li><li><a href="../../games/daily-number-challenge/">Play</a></li><li><a href="../../pages/how-to-play.html">How to play</a></li><li><a href="../../pages/guides.html">Guides</a></li><li><a href="../../pages/about.html">About</a></li><li><a href="../../pages/contact.html">Contact</a></li><li><a href="../../pages/privacy.html">Privacy</a></li><li><a href="../../pages/terms.html">Terms</a></li></ul><small>BrainPlay Arena is an independent project. Progress is stored locally in your browser. No account is needed.</small></div></footer>
+<script src="../../js/store.js"></script><script src="../../js/ads/ad-config.js"></script><script src="../../js/ads/ad-adapter.js"></script><script src="../../js/odd-tile-engine.js"></script><script src="../../js/odd-tile-rush.js"></script>
+</body></html>
