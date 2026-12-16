@@ -251,11 +251,20 @@
 <script src="js/app.js"></script>
 <script>
 (function(){
-  var a=document.getElementById("mmLink");
-  if(!a||!window.BPA)return;
+  if(!window.BPA)return;
+
+  var mm=document.getElementById("mmLink");
+  var otr=document.getElementById("otrLink");
+
   function u(){
-    a.setAttribute("href",BPA.lang()==="fr"?"games/jeu-de-memoire/":"games/memory-match/");
+    if(mm){
+      mm.setAttribute("href",BPA.lang()==="fr"?"games/jeu-de-memoire/":"games/memory-match/");
+    }
+    if(otr){
+      otr.setAttribute("href",BPA.lang()==="fr"?"games/intrus-express/":"games/odd-tile-rush/");
+    }
   }
+
   BPA.onLang(u);
   u();
 })();
