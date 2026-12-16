@@ -24,3 +24,10 @@ a.lang{display:inline-flex;align-items:center;text-decoration:none}
 .warn{background:#FFF3C4;border:2px solid var(--ink);border-radius:var(--r);padding:.6rem 1rem;font-weight:700}
 @media (max-width:520px){.panel{padding:.6rem}.board{gap:.3rem}.otr-hud b{font-size:1.1rem}}
 @media (prefers-reduced-motion:reduce){.bar>div{transition:none}}
+.rec{width:100%;border-collapse:collapse;margin:.4rem 0 .6rem}
+.rec caption{text-align:left;font-weight:700;color:var(--muted);padding-bottom:.3rem}
+.rec th,.rec td{border:2px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+.rec thead th{background:var(--paper);font-size:.9rem}
+.rec tbody th{font-weight:800}.rec td{font-weight:700}
+.rec tr.daily th,.rec tr.daily td{background:#FFF7D6}
+@media (max-width:520px){.rec th,.rec td{padding:.4rem;font-size:.9rem}}
