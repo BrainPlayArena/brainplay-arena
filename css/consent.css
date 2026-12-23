@@ -1,0 +1,17 @@
+/* Analytics consent notice. Self-contained: works with or without css/style.css. */
+.bpa-consent{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:.6rem;font:1rem/1.5 ui-rounded,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:#191B3A}
+.bpa-consent[hidden]{display:none}
+.bpa-c-inner{max-width:760px;margin:0 auto;background:#fff;border:2px solid #191B3A;border-radius:14px;padding:.9rem 1rem;box-shadow:0 6px 24px rgba(25,27,58,.25)}
+.bpa-consent h2{font-size:1.15rem;line-height:1.2;margin:0 0 .35rem;font-weight:800}
+.bpa-consent h2:focus{outline:3px solid #E5336A;outline-offset:3px}
+.bpa-consent p{margin:0 0 .5rem;max-width:none}
+.bpa-c-status{font-weight:700;color:#55587A}.bpa-c-status:empty{display:none}
+.bpa-c-actions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.4rem}
+.bpa-c-btn{flex:1 1 150px;min-height:48px;padding:.6rem 1rem;border-radius:12px;border:2px solid #191B3A;font:inherit;font-weight:800;cursor:pointer;color:#191B3A;background:#fff}
+.bpa-c-yes{background:#FFCF3D}
+.bpa-c-btn:focus-visible,.bpa-c-close:focus-visible,.bpa-c-more:focus-visible{outline:3px solid #E5336A;outline-offset:3px}
+.bpa-c-more{color:#0B6B62;font-weight:700;text-underline-offset:3px}
+.bpa-c-close{margin-top:.5rem;background:none;border:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:#191B3A;min-height:44px}
+.bpa-c-close[hidden]{display:none}
+footer .bpa-cookie-link{color:inherit}
+@media print{.bpa-consent{display:none}}
